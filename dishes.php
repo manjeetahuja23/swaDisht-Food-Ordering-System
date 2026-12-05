@@ -278,9 +278,9 @@ $item_total += ($item["price"]*$item["quantity"]);
                                 </div>
                                 <div class="col-xs-12 col-sm-4 address color-gray">
                                     <h5>Address</h5>
-                                    <p>123, Keele Street, North York, Toronto, <br />Ontario - M3J 3V4</p>
-                                    <h5>Phone: +1 4373424562</a></h5>
-                                    <h5>Email: info@swadisht.com</a></h5>
+                                    <p>100 Demo Street, Example City</p>
+                                    <h5>Phone: 555-010-0000</a></h5>
+                                    <h5>Email: info@example.com</a></h5>
                                 </div>
                             </div>
                         </div>

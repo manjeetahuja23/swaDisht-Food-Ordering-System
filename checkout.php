@@ -30,9 +30,16 @@ if (empty($_SESSION["user_id"])) {
                 $_SESSION["checkout_quantity"] = $item["quantity"];
                 $_SESSION["checkout_price"] = $item["price"];
 
-                $api_endpoint = 'https://api.sandbox.paypal.com/v1/';
-                $client_id = 'AZg69KWaG17wHf2gW-gFheTT_02M6XPTuFlB-ynNfn2LcvM6FIwV3SnqUXY4_vcC64kXLvChuCtJgWtX';
-                $client_secret = 'EAHuzeJzZDT56YMdWgyxWGLxAiXGGaq8rCWjb0RIh7oN3a6m1dcAFEOOXzD1Okydmwv0jjhP26EUTF6R';
+                $paypal = (isset($appConfig['paypal']) && is_array($appConfig['paypal'])) ? $appConfig['paypal'] : array();
+                $api_endpoint = !empty($paypal['api_endpoint']) ? $paypal['api_endpoint'] : 'https://api.sandbox.paypal.com/v1/';
+                $client_id = isset($paypal['client_id']) ? $paypal['client_id'] : '';
+                $client_secret = isset($paypal['client_secret']) ? $paypal['client_secret'] : '';
+                $return_url = isset($paypal['return_url']) ? $paypal['return_url'] : '';
+                $cancel_url = isset($paypal['cancel_url']) ? $paypal['cancel_url'] : '';
+
+                if ($client_id === '' || $client_secret === '' || $return_url === '' || $cancel_url === '') {
+                    echo "<script>alert('PayPal is not configured. Choose cash on delivery, or add PayPal sandbox keys in connection/config.php.');</script>";
+                } else {
 
                 // Set up the cURL request to obtain an access token
                 $ch = curl_init();
@@ -69,8 +76,8 @@ if (empty($_SESSION["user_id"])) {
                         }
                     }],
                     "redirect_urls": {
-                        "return_url": "http://group5.shopanythingpro.com/swadisht/success.php",
-                        "cancel_url": "http://group5.shopanythingpro.com/swadisht/cancel.php"
+                        "return_url": "' . $return_url . '",
+                        "cancel_url": "' . $cancel_url . '"
                     }
                     }');
                 $response = curl_exec($ch);
@@ -79,6 +86,7 @@ if (empty($_SESSION["user_id"])) {
 
                 // Redirect the user to the PayPal Sandbox for approval
                 header('Location: ' . $approval_url);
+                }
             } else {
                 $SQL = "insert into users_orders(u_id,title,quantity,price,transaction_id) values('" . $_SESSION["user_id"] . "','" . $item["title"] . "','" . $item["quantity"] . "','" . $item["price"] . "','COD')";
 
@@ -281,9 +289,9 @@ if (empty($_SESSION["user_id"])) {
                         </div>
                         <div class="col-xs-12 col-sm-4 address color-gray">
                             <h5>Address</h5>
-                            <p>123, Keele Street, North York, Toronto, <br />Ontario - M3J 3V4</p>
-                            <h5>Phone: +1 4373424562</a></h5>
-                            <h5>Email: info@swadisht.com</a></h5>
+                            <p>100 Demo Street, Example City</p>
+                            <h5>Phone: 555-010-0000</a></h5>
+                            <h5>Email: info@example.com</a></h5>
                         </div>
                     </div>
                 </div>
