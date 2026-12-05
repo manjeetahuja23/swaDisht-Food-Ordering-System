@@ -18,8 +18,15 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `online_rest`
+-- Database: `onlin_rest`
+-- The PHP connection defaults to this name (see connection/config.sample.php).
+-- Demo logins, both with password demo1234 (stored below as MD5):
+--   admin / demo1234   (admin panel and the storefront login)
+--   demo  / demo1234   (customer, demo@example.com)
 --
+
+CREATE DATABASE IF NOT EXISTS `onlin_rest` DEFAULT CHARACTER SET latin1 COLLATE latin1_swedish_ci;
+USE `onlin_rest`;
 
 -- --------------------------------------------------------
 
@@ -41,7 +48,7 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`adm_id`, `username`, `password`, `email`, `code`, `date`) VALUES
-(1, 'admin', '21232f297a57a5a743894a0e4a801fc3', 'admin@gmail.com', '', '2023-03-29 19:22:23');
+(1, 'admin', '6e9bece1914809fb8493146417e722f6', 'admin@example.com', '', '2023-03-29 19:22:23');
 
 -- --------------------------------------------------------
 
@@ -120,10 +127,10 @@ CREATE TABLE `restaurant` (
 --
 
 INSERT INTO `restaurant` (`rs_id`, `c_id`, `title`, `email`, `phone`, `url`, `o_hr`, `c_hr`, `o_days`, `address`, `image`, `date`) VALUES
-(1, 1, 'Gazebo', 'gazebo@gmail.com', '4312533432', 'www.gazebo.com', '12pm', '12am', 'Mon-Sat', 'Borivali', '606d71a81ec5d.jpg', '2021-04-07 09:18:19'),
-(2, 2, 'Eataly', 'eataly@gmail.com', '0557426406', 'www.eataly.com', '11am', '9pm', 'Mon-Sat', 'Goregaon', '606d720b5fc71.jpg', '2021-04-07 08:49:15'),
-(3, 3, 'Mainland China', 'mainland@china.com', '4326538776', 'www.mainlandchina.com', '8am', '9pm', 'Mon-Fri', 'Malad', '606d72653306f.jpg', '2021-04-07 08:50:45'),
-(4, 4, 'TGI Fridays', 'tgi@gmail.com', '2342353325', 'www.tgif.com', '9am', '9pm', 'Mon-Sat', 'Lower Parel', '606d72a49503a.jpg', '2021-04-07 08:51:48');
+(1, 1, 'Gazebo', 'gazebo@example.com', '5550100001', 'www.example.com', '12pm', '12am', 'Mon-Sat', 'Borivali', '606d71a81ec5d.jpg', '2021-04-07 09:18:19'),
+(2, 2, 'Eataly', 'eataly@example.com', '5550100002', 'www.example.com', '11am', '9pm', 'Mon-Sat', 'Goregaon', '606d720b5fc71.jpg', '2021-04-07 08:49:15'),
+(3, 3, 'Mainland China', 'mainland@example.com', '5550100003', 'www.example.com', '8am', '9pm', 'Mon-Fri', 'Malad', '606d72653306f.jpg', '2021-04-07 08:50:45'),
+(4, 4, 'TGI Fridays', 'tgi@example.com', '5550100004', 'www.example.com', '9am', '9pm', 'Mon-Sat', 'Lower Parel', '606d72a49503a.jpg', '2021-04-07 08:51:48');
 
 -- --------------------------------------------------------
 
@@ -171,7 +178,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`u_id`, `username`, `f_name`, `l_name`, `email`, `phone`, `password`, `address`, `status`, `date`) VALUES
-(8, 'bhautikpethani', 'Bhautik Hasmukhbhai', 'Pethani', 'bhautikpethani42@gmail.com', '+918469447282', 'e10adc3949ba59abbe56e057f20f883e', '124, SHREEJI NAGAR SOCIETY-2, VARACHHA,', 1, '2023-04-13 06:20:16');
+(8, 'demo', 'Demo', 'Customer', 'demo@example.com', '5550100000', '6e9bece1914809fb8493146417e722f6', '100 Demo Street, Example City', 1, '2023-04-13 06:20:16');
 
 -- --------------------------------------------------------
 
@@ -198,7 +205,7 @@ INSERT INTO `users_orders` (`o_id`, `u_id`, `title`, `quantity`, `price`, `trans
 (31, 8, 'Cheesy Mashed Potato', 1, '250.00', 'COD', NULL, '2023-04-13 10:12:09'),
 (32, 8, 'Cheesy Mashed Potato', 1, '250.00', 'COD', NULL, '2023-04-13 10:18:44'),
 (33, 8, 'Murgh Tikka Biryani', 1, '470.00', 'COD', NULL, '2023-04-13 10:21:22'),
-(35, 8, 'Mac N Cheese Bites', 1, '350.00', 'PAYID-MQ35TIA1C544908BF211703X', NULL, '2023-04-13 10:29:56');
+(35, 8, 'Mac N Cheese Bites', 1, '350.00', 'DEMO-PAY-0001', NULL, '2023-04-13 10:29:56');
 
 --
 -- Indexes for dumped tables

@@ -1,0 +1,11 @@
+# macOS Finder metadata
+.DS_Store
+**/.DS_Store
+
+# Local database and PayPal credentials.
+# Copy connection/config.sample.php to connection/config.php.
+connection/config.php
+
+# Local environment files
+.env
+.env.local
